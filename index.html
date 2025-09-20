@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pemilihan Ketua Pelajar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🏫 Pemilihan Ketua Pelajar</h1>
+    <p class="subtitle">Isi borang undi di bawah</p>
+
+    <div class="card">
+      <h2>📝 Borang Undi</h2>
+      <form id="voteForm">
+        <input type="text" id="namaPengundi" placeholder="Nama anda" required />
+        <select id="pilihCalon" required>
+          <option value="">-- Pilih calon --</option>
+          <option value="Ali">Ali</option>
+          <option value="Siti">Siti</option>
+          <option value="Hafiz">Hafiz</option>
+        </select>
+        <button type="submit">Hantar Undi ✅</button>
+      </form>
+    </div>
+
+    <p style="text-align:center;margin-top:15px;">
+      👉 <a href="result.html" style="color:#ffeb3b;">Lihat Keputusan</a>
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Keputusan Pemilihan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Keputusan Pemilihan Ketua Pelajar</h1>
+    <div class="card">
+      <canvas id="resultChart"></canvas>
+      <ul id="resultList" class="list"></ul>
+    </div>
+
+    <p style="text-align:center;margin-top:15px;">
+      👉 <a href="index.html" style="color:#ffeb3b;">Kembali ke Borang Undi</a>
+    </p>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    let votes = JSON.parse(localStorage.getItem("votes")) || {
+      Ali: 0,
+      Siti: 0,
+      Hafiz: 0
+    };
+
+    // Chart.js setup
+    const ctx = document.getElementById("resultChart").getContext("2d");
+    const chart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: Object.keys(votes),
+        datasets: [{
+          label: "Jumlah Undi",
+          data: Object.values(votes),
+          backgroundColor: ["#ff6384", "#36a2eb", "#ffce56"],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+      }
+    });
+
+    // Senarai teks
+    const resultList = document.getElementById("resultList");
+    function renderList(){
+      resultList.innerHTML = "";
+      for(let calon in votes){
+        const li = document.createElement("li");
+        li.textContent = `${calon}: ${votes[calon]} undi`;
+        resultList.appendChild(li);
+      }
+    }
+    renderList();
+  </script>
+</body>
+</html>
